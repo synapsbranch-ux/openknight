@@ -28,6 +28,7 @@ test("matchmaking pairs two real users, supports cancel, and ratings update once
   expect(a.page.url()).toBe(b.page.url());
 
   // whoever is white makes a move; the clock of the other side starts after it
+  await expect.poll(async () => (await a.page.getByText("Your move").isVisible()) || (await b.page.getByText("Your move").isVisible())).toBe(true);
   const whitePage = (await a.page.getByText("Your move").isVisible()) ? a : b;
   const blackPage = whitePage === a ? b : a;
   await move(whitePage.page, "e2", "e4");

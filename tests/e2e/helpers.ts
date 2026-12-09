@@ -22,6 +22,7 @@ export async function register(page: Page, username: string, password = "passwor
 }
 
 export async function move(page: Page, from: string, to: string) {
+  await expect(page.getByText("Your move")).toBeVisible(); // wait until the opponent's move has arrived (matters over real networks)
   await page.locator(`[data-square="${from}"]`).click();
   await page.locator(`[data-square="${to}"]`).click();
 }

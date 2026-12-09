@@ -25,6 +25,7 @@ for (const [label, viewport] of [["desktop", { width: 1280, height: 800 }], ["mo
     for (const [i, [from, to, promo]] of SEQUENCE.entries()) {
       const mover = i % 2 === 0 ? a : b;
       const other = i % 2 === 0 ? b : a;
+      await expect(mover.page.getByText("Your move")).toBeVisible(); // opponent's move has arrived
       await mover.page.locator(`[data-square="${from}"]`).click();
       await mover.page.locator(`[data-square="${to}"]`).click();
       if (promo) {
