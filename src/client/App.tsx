@@ -104,6 +104,8 @@ function Footer() {
 export function App() {
   const [cfg, setCfg] = useState(defaultConfig);
   const { me, loading } = useMe();
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   // the socket carries the session it was opened with: drop it whenever the signed-in user changes or signs out
   useEffect(() => {
     if (loading) return;

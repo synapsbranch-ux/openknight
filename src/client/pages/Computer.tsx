@@ -60,6 +60,7 @@ function ComputerGame({ setup, onExit }: { setup: Setup; onExit: () => void }) {
 
   // engine lifecycle: created lazily by the first search, always disposed on leave
   useEffect(() => {
+    window.scrollTo(0, 0); // setup screen's scroll position must not carry into the game
     engine.current = new Engine();
     return () => engine.current?.dispose();
   }, []);

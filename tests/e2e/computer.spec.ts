@@ -44,3 +44,23 @@ test("mobile layout: board fills the width and controls are reachable", async ({
   expect(overflow).toBe(false);
   await ctx.close();
 });
+
+test("making moves never scrolls or shifts the page (mobile and desktop)", async ({ browser }) => {
+  for (const vp of [{ width: 390, height: 700 }, { width: 1280, height: 720 }]) {
+    const ctx = await browser.newContext({ viewport: vp, hasTouch: vp.width < 600, isMobile: vp.width < 600 });
+    const page = await ctx.newPage();
+    await page.goto("/play/computer");
+    await page.getByLabel("Difficulty level").fill("1");
+    await page.getByRole("radio", { name: /^Unlimited/ }).click();
+    await page.getByRole("button", { name: "Start game" }).click();
+    const top = async () => (await page.locator("[data-square='a8']").boundingBox())!.y;
+    const y0 = await top();
+    for (const [f, t] of [["e2", "e4"], ["d2", "d4"], ["g1", "f3"], ["b1", "c3"]]) {
+      await move(page, f, t);
+      await expect(page.getByText("Your move")).toBeVisible({ timeout: 15_000 });
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      expect(Math.abs((await top()) - y0)).toBeLessThan(1);
+    }
+    await ctx.close();
+  }
+});

@@ -110,12 +110,13 @@ export function PlayerBar(props: {
 }
 
 export function MoveList({ moves }: { moves: string[] }) {
-  const end = useRef<HTMLDivElement>(null);
-  useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [moves.length]);
+  const box = useRef<HTMLDivElement>(null);
+  // scroll only the list itself: scrollIntoView would scroll the whole page on mobile
+  useEffect(() => { if (box.current) box.current.scrollTop = box.current.scrollHeight; }, [moves.length]);
   const rows = [];
   for (let i = 0; i < moves.length; i += 2) rows.push([i / 2 + 1, moves[i], moves[i + 1]] as const);
   return (
-    <div className="max-h-40 overflow-y-auto font-mono text-sm lg:max-h-none lg:flex-1" aria-label="Move history">
+    <div ref={box} className="h-40 overflow-y-auto overscroll-contain font-mono text-sm lg:h-auto lg:flex-1" aria-label="Move history">
       {rows.length === 0 && <p className="muted p-2 font-sans">No moves yet.</p>}
       {rows.map(([n, w, b]) => (
         <div key={n} className="grid grid-cols-[2.5rem_1fr_1fr] px-2 py-0.5 odd:bg-[var(--panel2)]">
@@ -124,7 +125,6 @@ export function MoveList({ moves }: { moves: string[] }) {
           <span>{b}</span>
         </div>
       ))}
-      <div ref={end} />
     </div>
   );
 }
