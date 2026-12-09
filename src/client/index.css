@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-accent: #34d399;
+  --color-accent-strong: #10b981;
+}
+
+:root { color-scheme: light; --bg: #f4f5f4; --panel: #ffffff; --panel2: #ecefed; --line: #d9dedb; --fg: #151917; --muted: #5d6762; }
+.dark { color-scheme: dark; --bg: #0b0d0c; --panel: #131715; --panel2: #1a1f1c; --line: #262d29; --fg: #e8ece9; --muted: #8d9892; }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 0.75rem; }
+.muted { color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .5rem; padding: .55rem 1rem; font-weight: 600; font-size: .9rem; background: var(--panel2); border: 1px solid var(--line); transition: background .15s, transform .05s; cursor: pointer; }
+.btn:hover:not(:disabled) { background: var(--line); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--color-accent-strong); border-color: var(--color-accent-strong); color: #04140d; }
+.btn-primary:hover:not(:disabled) { background: var(--color-accent); }
+.btn-danger:hover:not(:disabled) { background: #7f1d1d; border-color: #7f1d1d; color: #fff; }
+.input { width: 100%; border-radius: .5rem; padding: .6rem .8rem; background: var(--panel2); border: 1px solid var(--line); outline: none; }
+.input:focus { border-color: var(--color-accent-strong); }
+dialog { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: .9rem; padding: 1.25rem; margin: auto; max-width: min(92vw, 26rem); }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+@keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+dialog[open] { animation: pop .15s ease-out; }

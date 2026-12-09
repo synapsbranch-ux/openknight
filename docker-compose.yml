@@ -1,0 +1,40 @@
+# Self-hosting: `cp .env.example .env`, fill in the two secrets, then `docker compose up -d`.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    environment:
+      NODE_ENV: production
+      PORT: ${PORT:-3000}
+      DATABASE_URL: postgres://openknight:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/openknight
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
+      APP_NAME: ${APP_NAME:-OpenKnight}
+      APP_TAGLINE: ${APP_TAGLINE:-Your game. Your rules. Your server.}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+      DEFAULT_ELO: ${DEFAULT_ELO:-1200}
+      ELO_K_FACTOR: ${ELO_K_FACTOR:-32}
+      INVITE_EXPIRATION_MINUTES: ${INVITE_EXPIRATION_MINUTES:-30}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: openknight
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: openknight
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openknight"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
