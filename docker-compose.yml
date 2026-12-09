@@ -17,6 +17,7 @@ services:
       DEFAULT_ELO: ${DEFAULT_ELO:-1200}
       ELO_K_FACTOR: ${ELO_K_FACTOR:-32}
       INVITE_EXPIRATION_MINUTES: ${INVITE_EXPIRATION_MINUTES:-30}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
     depends_on:
       db:
         condition: service_healthy
