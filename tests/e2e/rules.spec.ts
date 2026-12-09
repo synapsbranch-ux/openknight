@@ -35,6 +35,8 @@ for (const [label, viewport] of [["desktop", { width: 1280, height: 800 }], ["mo
       await expect(async () => {
         expect((await moveList(other.page).locator("div.grid").count())).toBe(Math.ceil((i + 1) / 2));
       }).toPass({ timeout: 10_000 });
+      await mover.page.waitForTimeout(300);
+      await expect(mover.page.getByText("out of date")).toHaveCount(0); // a duplicated send would be rejected as outdated
     }
     await expect(moveList(b.page)).toContainText("cxb8=Q");
     await expect(moveList(b.page)).toContainText("O-O");

@@ -71,7 +71,7 @@ function Header() {
           </button>
           {me ? (
             <>
-              <Link to={`/profile/${me.username ?? name}`} className="btn !border-transparent !bg-transparent !px-2" title="Profile">
+              <Link to={`/profile/${me.username ?? name}`} className="btn !border-transparent !bg-transparent !px-2" title="Profile" aria-label={name}>
                 <Avatar name={name} size={24} /> <span className="hidden sm:inline">{name}</span>
               </Link>
               <Link to="/settings" className="btn !border-transparent !bg-transparent !px-2" aria-label="Settings"><Settings size={18} /></Link>
@@ -106,7 +106,9 @@ export function App() {
   const { me, loading } = useMe();
   // the socket carries the session it was opened with: drop it whenever the signed-in user changes or signs out
   useEffect(() => {
-    if (!loading) socket.disconnect();
+    if (loading) return;
+    socket.disconnect();
+    if (me) socket.connect(); // fresh handshake carrying the current session
   }, [me?.id, loading]);
   useEffect(() => {
     fetch("/api/config").then((r) => r.json()).then((c: AppConfig) => { setCfg(c); document.title = c.appName; }).catch(() => {});

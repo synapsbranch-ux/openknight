@@ -91,11 +91,6 @@ export function Board({ fen, orientation, movable, lastMove, onMove }: BoardProp
             if (selected && selected !== square && tryMove(selected, square)) return;
             setSelected(ownPiece(square) && selected !== square ? square : null);
           },
-          onPieceClick: ({ square }) => {
-            if (!myTurn || !square) return;
-            if (selected && selected !== square && tryMove(selected, square)) return;
-            setSelected(ownPiece(square) && selected !== square ? square : null);
-          },
         }}
       />
       {promo && (
