@@ -16,7 +16,7 @@ export async function register(page: Page, username: string, password = "passwor
   await page.goto("/register");
   await page.getByLabel("Username").fill(username);
   await page.getByLabel("Email").fill(`${username}@example.com`);
-  await page.getByLabel("Password").fill(password);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign up" }).click();
   await expect(page.getByRole("link", { name: username })).toBeVisible();
 }

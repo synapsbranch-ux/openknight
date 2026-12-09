@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Avatar } from "../components/ui";
+import { Avatar, PasswordInput } from "../components/ui";
 import { authClient, useMe } from "../lib/auth";
 
 export function SettingsPage() {
@@ -45,8 +45,8 @@ export function SettingsPage() {
         }}
       >
         <h2 className="font-semibold">Change password</h2>
-        <input className="input" type="password" placeholder="Current password" autoComplete="current-password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} required />
-        <input className="input" type="password" placeholder="New password (min. 8 characters)" autoComplete="new-password" minLength={8} value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} required />
+        <PasswordInput placeholder="Current password" autoComplete="current-password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} required />
+        <PasswordInput placeholder="New password (min. 8 characters)" autoComplete="new-password" minLength={8} value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} required />
         <button className="btn btn-primary">Change password</button>
         {msg?.k === "password" && <p role="status" className={`text-sm ${msg.ok ? "text-emerald-400" : "text-red-400"}`}>{msg.text}</p>}
       </form>

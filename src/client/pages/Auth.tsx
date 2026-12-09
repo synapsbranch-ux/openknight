@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useConfig } from "../App";
+import { PasswordInput } from "../components/ui";
 import { authClient } from "../lib/auth";
 
 /** Only same-origin paths are allowed as post-login destinations (no open redirect). */
@@ -57,7 +58,7 @@ export function Auth({ mode }: { mode: "login" | "register" }) {
       )}
       <label className="text-sm">
         Password
-        <input className="input mt-1" type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} required minLength={8} autoComplete={reg ? "new-password" : "current-password"} />
+        <PasswordInput className="mt-1" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} required minLength={8} autoComplete={reg ? "new-password" : "current-password"} />
       </label>
       {err && <p role="alert" className="text-sm text-red-400">{err}</p>}
       <button className="btn btn-primary" disabled={busy || (reg && !cfg.allowRegistration)}>{reg ? "Sign up" : "Sign in"}</button>

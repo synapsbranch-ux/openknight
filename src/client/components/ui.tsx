@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { useEffect, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { captured, fmtClock } from "../lib/chess";
 
 export function Logo({ size = 28 }: { size?: number }) {
@@ -140,5 +141,24 @@ export function GameLayout({ top, bottom, board, panel }: { top: ReactNode; bott
       </div>
       <aside className="panel flex w-full flex-col overflow-hidden lg:w-72 lg:self-stretch">{panel}</aside>
     </div>
+  );
+}
+
+/** Password field with a show/hide button, so typos can be spotted. */
+export function PasswordInput(props: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
+  const [shown, setShown] = useState(false);
+  return (
+    <span className="relative block">
+      <input {...props} type={shown ? "text" : "password"} className={`input pr-11 ${props.className ?? ""}`} />
+      <button
+        type="button"
+        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center muted hover:text-emerald-400"
+        aria-label={shown ? "Hide password" : "Show password"}
+        aria-pressed={shown}
+        onClick={() => setShown((v) => !v)}
+      >
+        {shown ? <EyeOff size={18} /> : <Eye size={18} />}
+      </button>
+    </span>
   );
 }

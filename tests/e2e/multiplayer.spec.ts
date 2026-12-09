@@ -11,12 +11,24 @@ test("register, sign out, sign in", async ({ browser }) => {
   await expect(page.getByRole("link", { name: "Sign in" })).toBeVisible();
   await page.goto("/login");
   await page.getByLabel("Username or email").fill(name);
-  await page.getByLabel("Password").fill("password123");
+  await page.getByLabel("Password", { exact: true }).fill("password123");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page.getByRole("link", { name: name })).toBeVisible();
   await page.reload(); // persistent session
   await expect(page.getByRole("link", { name: name })).toBeVisible();
   await ctx.close();
+});
+
+test("password fields can be revealed to check for typos", async ({ page }) => {
+  await page.goto("/login");
+  const pw = page.getByLabel("Password", { exact: true });
+  await pw.fill("hunter2-typed");
+  await expect(pw).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Show password" }).click();
+  await expect(pw).toHaveAttribute("type", "text");
+  await expect(pw).toHaveValue("hunter2-typed");
+  await page.getByRole("button", { name: "Hide password" }).click();
+  await expect(pw).toHaveAttribute("type", "password");
 });
 
 test("sign-in attempts are rate limited", async ({ request }) => {
