@@ -15,6 +15,8 @@ const schema = z.object({
   DEFAULT_ELO: z.coerce.number().int().default(1200),
   ELO_K_FACTOR: z.coerce.number().default(32),
   INVITE_EXPIRATION_MINUTES: z.coerce.number().default(30),
+  // Number of reverse-proxy hops in front of the app (Railway = 1). 0 when exposed directly.
+  TRUST_PROXY: z.coerce.number().int().min(0).optional(),
   SOURCE_URL: z.string().default("https://github.com/synapsbranch-ux/openknight"),
 });
 
@@ -28,6 +30,7 @@ const e = parsed.data;
 export const env = {
   ...e,
   isProd: e.NODE_ENV === "production",
+  trustProxy: e.TRUST_PROXY ?? (e.RAILWAY_PUBLIC_DOMAIN ? 1 : 0),
   // On Railway the public domain is derived automatically when BETTER_AUTH_URL is not set.
   baseUrl:
     e.BETTER_AUTH_URL ??

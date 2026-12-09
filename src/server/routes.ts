@@ -1,8 +1,17 @@
 import type { FastifyInstance } from "fastify";
+import { fromNodeHeaders } from "better-auth/node";
+import { auth } from "./auth";
 import { pool } from "./db";
+import { activeGameOf } from "./games";
 import { env } from "./env";
 
 export function registerApi(app: FastifyInstance) {
+  // lets the home page offer a way back into a game after closing the tab
+  app.get("/api/active-game", async (req) => {
+    const s = await auth.api.getSession({ headers: fromNodeHeaders(req.headers) });
+    return { id: s ? await activeGameOf(s.user.id) : null };
+  });
+
   app.get("/api/config", async () => ({
     appName: env.APP_NAME,
     tagline: env.APP_TAGLINE,

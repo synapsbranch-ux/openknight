@@ -27,6 +27,7 @@ export function Home() {
   const nav = useNavigate();
   const [codeOpen, setCodeOpen] = useState(false);
   const [code, setCode] = useState("");
+  const active = useJson<{ id: string | null }>(me ? "/api/active-game" : null);
   const profile = useJson<ProfileData>(me ? `/api/profile/${me.username ?? name}` : null);
 
   return (
@@ -35,6 +36,12 @@ export function Home() {
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{cfg.tagline}</h1>
         <p className="muted mt-2">Free, self-hosted chess. Play a friend, find an opponent, or take on the computer.</p>
       </div>
+      {active.data?.id && (
+        <Link to={`/game/${active.data.id}`} className="panel mb-4 flex items-center justify-between border-emerald-600 p-4 font-semibold hover:bg-[var(--panel2)]">
+          <span>You have a game in progress</span>
+          <span className="text-emerald-400">Resume →</span>
+        </Link>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <Action to="/play/online" icon={<Swords />} title="Play Online" sub="Find an opponent in seconds" />
         <Action to="/play/friend" icon={<Users />} title="Play a Friend" sub="Create a private room" />

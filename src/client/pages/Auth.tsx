@@ -3,12 +3,23 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useConfig } from "../App";
 import { authClient } from "../lib/auth";
 
+/** Only same-origin paths are allowed as post-login destinations (no open redirect). */
+function safePath(next: string | null) {
+  if (!next) return "/";
+  try {
+    const u = new URL(next, location.origin);
+    return u.origin === location.origin && /^\/(?![\\/])/.test(next) ? u.pathname + u.search + u.hash : "/";
+  } catch {
+    return "/";
+  }
+}
+
 export function Auth({ mode }: { mode: "login" | "register" }) {
   const nav = useNavigate();
   const cfg = useConfig();
   const [params] = useSearchParams();
   const next = params.get("next");
-  const dest = next && next.startsWith("/") && !next.startsWith("//") ? next : "/"; // same-site paths only
+  const dest = safePath(next);
   const [f, setF] = useState({ username: "", email: "", password: "" });
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);

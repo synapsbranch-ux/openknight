@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Avatar, Logo } from "./components/ui";
 import { authClient, useMe } from "./lib/auth";
+import { socket } from "./lib/socket";
 import { setSoundEnabled, soundEnabled } from "./lib/sound";
 import { Auth } from "./pages/Auth";
 import { Computer } from "./pages/Computer";
@@ -102,6 +103,11 @@ function Footer() {
 
 export function App() {
   const [cfg, setCfg] = useState(defaultConfig);
+  const { me, loading } = useMe();
+  // the socket carries the session it was opened with: drop it whenever the signed-in user changes or signs out
+  useEffect(() => {
+    if (!loading) socket.disconnect();
+  }, [me?.id, loading]);
   useEffect(() => {
     fetch("/api/config").then((r) => r.json()).then((c: AppConfig) => { setCfg(c); document.title = c.appName; }).catch(() => {});
   }, []);

@@ -90,7 +90,7 @@ test("illegal, out-of-turn and forged moves are rejected by the server", async (
   const connect = async (ctx: typeof a.context) => {
     const cookie = (await ctx.cookies()).map((c) => `${c.name}=${c.value}`).join("; ");
     const s = io("http://localhost:3100", { extraHeaders: { cookie }, transports: ["websocket"] });
-    await new Promise((r) => s.on("connect", r));
+    await new Promise<void>((r) => s.on("connect", () => r()));
     return s;
   };
   const ask = (s: ReturnType<typeof io>, ev: string, data: unknown) => new Promise<{ ok: boolean; error?: string }>((r) => s.emit(ev, data, r));

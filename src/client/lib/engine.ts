@@ -7,8 +7,8 @@ export const LEVELS = [
   { level: 5, name: "Intermediate", skill: 8, depth: 5, randomMove: 0 },
   { level: 6, name: "Experienced", skill: 11, depth: 8, randomMove: 0 },
   { level: 7, name: "Advanced", skill: 14, depth: 11, randomMove: 0 },
-  { level: 8, name: "Expert", skill: 17, movetime: 700, randomMove: 0 },
-  { level: 9, name: "Master", skill: 20, movetime: 1500, randomMove: 0 },
+  { level: 8, name: "Expert", skill: 16, movetime: 700, randomMove: 0 },
+  { level: 9, name: "Master", skill: 19, movetime: 1200, randomMove: 0 },
   { level: 10, name: "Maximum strength", skill: 20, movetime: 3000, randomMove: 0 },
 ] as const;
 

@@ -7,6 +7,7 @@ const env = {
   ...process.env,
   NODE_ENV: "production",
   PORT: String(PORT),
+  TRUST_PROXY: "1",
   BETTER_AUTH_URL: `http://localhost:${PORT}`,
   BETTER_AUTH_SECRET: "e2e-secret-e2e-secret-e2e-secret-0123456789",
   DATABASE_URL: process.env.E2E_DATABASE_URL ?? "postgres://postgres:pg@localhost:54329/openknight_e2e",

@@ -23,7 +23,7 @@ const CSP = [
 async function main() {
   await runMigrations();
 
-  const app = Fastify({ trustProxy: true, logger: { level: env.isProd ? "warn" : "info", redact: ["req.headers.cookie", "req.headers.authorization"] } });
+  const app = Fastify({ trustProxy: (_addr: string, hop: number) => hop < env.trustProxy, logger: { level: env.isProd ? "warn" : "info", redact: ["req.headers.cookie", "req.headers.authorization"] } });
 
   app.addHook("onSend", async (_req, reply) => {
     reply.header("X-Content-Type-Options", "nosniff");
